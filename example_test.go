@@ -1,33 +1,34 @@
 package featuregate
 
 import (
-	"fmt"
+	"reflect"
 	"testing"
 )
 
-func TestFeatureGate_example(t *testing.T) {
+func TestFeatureGateStateRoundTrip(t *testing.T) {
+	source := UserDefinedFeatureGate()
+	if err := source.SetFeatureState(ExampleFeature1, false); err != nil {
+		t.Fatal(err)
+	}
+	if err := source.SetFeatureState(ExampleFeature2, true); err != nil {
+		t.Fatal(err)
+	}
 
-	gate1 := UserDefinedFeatureGate()
-	gate1.SetFeatureState(ExampleFeature1, true)
-	gate1.SetFeatureState(ExampleFeature2, true)
-
-	features := gate1.KnownFeatures()
-
-	assertEqual(features["ExampleFeature1"], true)
-	assertEqual(features["ExampleFeature2"], true)
-
-	//---
-
-	gate2 := UserDefinedFeatureGate()
-	gate2.SetFromMap(features)
-
-	assertEqual(gate2.Enabled(ExampleFeature2), false)
-	assertEqual(gate2.Enabled(ExampleFeature3), true)
-}
-
-func assertEqual(left, right bool) {
-	if left != right {
-		fmt.Printf("not match. left: %t, right: %t", left, right)
-		fmt.Println()
+	want := map[string]bool{string(ExampleFeature1): false, string(ExampleFeature2): true, string(ExampleFeature3): false}
+	snapshot := source.KnownFeatures()
+	if !reflect.DeepEqual(snapshot, want) {
+		t.Fatalf("snapshot = %v, want %v", snapshot, want)
+	}
+	target := UserDefinedFeatureGate()
+	if err := target.SetFromMap(snapshot); err != nil {
+		t.Fatal(err)
+	}
+	for name, expected := range want {
+		if got := target.Enabled(Feature(name)); got != expected {
+			t.Errorf("Enabled(%q) = %t, want %t", name, got, expected)
+		}
+	}
+	if err := target.SetFromMap(map[string]bool{"unregistered": true}); err == nil {
+		t.Error("setting an unregistered feature should fail")
 	}
 }

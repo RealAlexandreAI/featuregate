@@ -99,7 +99,7 @@ func main() {
 }
 ```
 
-`example.go` builds a gate with three specs. `example_test.go` is not a reliable usage sample: its `SetFromMap` assertions do not match `SetFromMap` (see [Stages and state](#stages-and-state)).
+The example test copies feature states between two gates with `KnownFeatures` and `SetFromMap`.
 
 ## API
 

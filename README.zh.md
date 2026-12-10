@@ -99,7 +99,7 @@ func main() {
 }
 ```
 
-`example.go` 构造一个带三个 spec 的 gate。`example_test.go` 不能当作用法示例：其中对 `SetFromMap` 的断言与 `SetFromMap` 的实际行为不符（见[阶段与状态](#阶段与状态)）。
+示例测试用 `KnownFeatures` 读取开关状态，再用 `SetFromMap` 写入另一个 gate。
 
 ## API
 
