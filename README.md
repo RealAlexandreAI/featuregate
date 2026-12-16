@@ -158,3 +158,7 @@ State rules that are easy to miss:
 Apache License 2.0. See [LICENSE](LICENSE).
 
 The Go files keep the upstream Apache header, which points at an ASF `NOTICE` file. This repository does not contain a `NOTICE` file. The appendix in `LICENSE` still has the unfilled `[yyyy] [name of copyright owner]` boilerplate from the Apache template.
+
+## CI
+
+Self-hosted CI jobs wake their Instabox machine and clean obsolete runner caches before execution.
