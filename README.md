@@ -161,4 +161,4 @@ The Go files keep the upstream Apache header, which points at an ASF `NOTICE` fi
 
 ## CI
 
-Self-hosted CI jobs wake their Instabox machine and clean obsolete runner caches before execution.
+CI jobs run on Instabox temporary runners (`instabox-medium`). Each job starts on a fresh ephemeral machine, so no runner wake-up or cache cleanup is required.
